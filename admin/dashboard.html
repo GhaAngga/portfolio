@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin — AMS Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --bg:#0a0a0f;--bg2:#111118;--bg3:#16161f;--card:#1a1a25;
+  --border:rgba(255,255,255,.07);--accent:#c8a96e;--accent2:#e8c98e;
+  --accent-glow:rgba(200,169,110,.18);--red:#e74c3c;--green:#2ed573;
+  --text:#e8e8f0;--muted:#888898;--radius:12px;
+  --sidebar:240px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{
+  width:var(--sidebar);background:var(--bg2);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:100;
+  transition:transform .3s;
+}
+.sidebar-logo{padding:1.8rem 1.5rem 1rem;border-bottom:1px solid var(--border)}
+.sidebar-logo h2{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--accent)}
+.sidebar-logo p{font-size:.75rem;color:var(--muted);margin-top:.2rem}
+.sidebar-admin{padding:1rem 1.5rem;border-bottom:1px solid var(--border);
+               display:flex;align-items:center;gap:.8rem}
+.admin-avatar{width:38px;height:38px;background:var(--accent-glow);border-radius:50%;
+              display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:1rem;flex-shrink:0}
+.admin-info .name{font-size:.85rem;font-weight:600}
+.admin-info .role{font-size:.72rem;color:var(--muted)}
+nav.sidebar-nav{flex:1;padding:1rem 0;overflow-y:auto}
+.nav-item{display:flex;align-items:center;gap:.8rem;padding:.75rem 1.5rem;
+          font-size:.88rem;color:var(--muted);cursor:pointer;transition:all .2s;
+          border-left:3px solid transparent}
+.nav-item:hover{background:rgba(255,255,255,.03);color:var(--text)}
+.nav-item.active{background:var(--accent-glow);color:var(--accent);border-left-color:var(--accent)}
+.nav-item i{width:18px;text-align:center;font-size:.9rem}
+.nav-badge{margin-left:auto;background:var(--red);color:#fff;border-radius:50px;
+           font-size:.65rem;padding:.15rem .45rem;font-weight:600}
+.sidebar-footer{padding:1rem 1.5rem;border-top:1px solid var(--border)}
+.logout-btn{display:flex;align-items:center;gap:.8rem;color:var(--muted);
+            font-size:.88rem;cursor:pointer;transition:color .2s;background:none;border:none;
+            font-family:'DM Sans',sans-serif;width:100%;padding:.5rem 0}
+.logout-btn:hover{color:var(--red)}
+
+/* MAIN */
+.main{margin-left:var(--sidebar);flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:50;
+}
+.topbar-title{font-size:1rem;font-weight:600}
+.topbar-actions{display:flex;align-items:center;gap:1rem}
+.main-content{flex:1;padding:2rem}
+
+/* STATS CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-bottom:2rem}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+           padding:1.5rem;display:flex;align-items:center;gap:1rem;
+           transition:border-color .3s,transform .3s}
+.stat-card:hover{border-color:rgba(200,169,110,.3);transform:translateY(-2px)}
+.stat-icon{width:48px;height:48px;background:var(--accent-glow);border-radius:10px;
+           display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:1.2rem;flex-shrink:0}
+.stat-info h3{font-size:1.6rem;font-weight:700;color:var(--accent);font-family:'Playfair Display',serif}
+.stat-info p{font-size:.78rem;color:var(--muted)}
+
+/* SECTION PANELS */
+.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.panel-header{padding:1.3rem 1.5rem;border-bottom:1px solid var(--border);
+              display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.panel-header h3{font-size:.95rem;font-weight:600;display:flex;align-items:center;gap:.6rem}
+.panel-header h3 i{color:var(--accent)}
+.panel-body{padding:1.5rem}
+
+/* TABLE */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{padding:.8rem 1rem;text-align:left;color:var(--muted);font-weight:500;
+   border-bottom:1px solid var(--border);font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;
+   background:var(--bg3);white-space:nowrap}
+td{padding:.9rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.badge{display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .6rem;border-radius:50px;font-size:.72rem;font-weight:600}
+.badge.unread{background:rgba(231,76,60,.15);color:#e74c3c;border:1px solid rgba(231,76,60,.3)}
+.badge.read{background:rgba(46,213,115,.12);color:#2ed573;border:1px solid rgba(46,213,115,.25)}
+.action-btns{display:flex;gap:.5rem}
+.btn-sm{padding:.35rem .7rem;border-radius:6px;font-size:.75rem;border:none;cursor:pointer;
+        display:inline-flex;align-items:center;gap:.3rem;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-view{background:var(--accent-glow);color:var(--accent);border:1px solid rgba(200,169,110,.3)}
+.btn-view:hover{background:rgba(200,169,110,.3)}
+.btn-delete{background:rgba(231,76,60,.1);color:var(--red);border:1px solid rgba(231,76,60,.2)}
+.btn-delete:hover{background:rgba(231,76,60,.25)}
+.btn-edit{background:rgba(52,152,219,.1);color:#3498db;border:1px solid rgba(52,152,219,.2)}
+.btn-edit:hover{background:rgba(52,152,219,.25)}
+.btn-mark{background:rgba(46,213,115,.1);color:#2ed573;border:1px solid rgba(46,213,115,.2)}
+.btn-mark:hover{background:rgba(46,213,115,.25)}
+
+/* SEARCH/FILTER BAR */
+.filter-bar{display:flex;gap:.75rem;flex-wrap:wrap}
+.filter-bar input{background:var(--bg2);border:1px solid var(--border);border-radius:8px;
+  padding:.55rem 1rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none;
+  transition:border-color .3s;min-width:200px}
+.filter-bar input:focus{border-color:var(--accent)}
+.filter-bar select{background:var(--bg2);border:1px solid var(--border);border-radius:8px;
+  padding:.55rem 1rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none;cursor:pointer}
+
+/* BTN */
+.btn-primary{background:var(--accent);color:var(--bg);border:none;border-radius:50px;
+  padding:.6rem 1.3rem;font-size:.85rem;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.4rem;font-family:'DM Sans',sans-serif;transition:all .3s}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+
+/* PAGINATION */
+.pagination{display:flex;gap:.5rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap}
+.page-btn{background:var(--bg2);border:1px solid var(--border);border-radius:8px;
+  padding:.45rem .85rem;font-size:.82rem;cursor:pointer;color:var(--muted);
+  font-family:'DM Sans',sans-serif;transition:all .2s}
+.page-btn.active,.page-btn:hover{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.75);
+  backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s;padding:1rem}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:2rem;width:100%;max-width:580px;max-height:90vh;overflow-y:auto;
+  transform:scale(.96);transition:transform .3s}
+.modal-overlay.active .modal{transform:scale(1)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+.modal-header h3{font-family:'Playfair Display',serif;font-size:1.2rem}
+.modal-close{background:none;border:none;color:var(--muted);font-size:1.1rem;cursor:pointer;transition:color .2s}
+.modal-close:hover{color:var(--accent)}
+.form-group{margin-bottom:1.1rem}
+.form-group label{display:block;font-size:.83rem;font-weight:500;margin-bottom:.4rem;color:var(--muted)}
+.form-group input,.form-group textarea,.form-group select{
+  width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:8px;
+  padding:.75rem 1rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.88rem;
+  outline:none;transition:border-color .3s,box-shadow .3s}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.msg-box{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem;
+  font-size:.88rem;line-height:1.7;max-height:160px;overflow-y:auto;color:rgba(232,232,240,.8)}
+.info-grid{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem;font-size:.88rem;align-items:start}
+.info-grid .lbl{color:var(--muted);white-space:nowrap;padding-top:.1rem}
+.alert-sm{padding:.65rem 1rem;border-radius:8px;font-size:.82rem;margin-top:.8rem;display:none}
+.alert-sm.success{background:rgba(46,213,115,.1);border:1px solid rgba(46,213,115,.3);color:#2ed573}
+.alert-sm.error{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:var(--red)}
+
+/* PAGE SECTIONS */
+.page-section{display:none}
+.page-section.active{display:block}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:3rem;color:var(--muted)}
+.empty i{font-size:2.5rem;color:var(--accent);opacity:.3;display:block;margin-bottom:.8rem}
+
+/* TECH BADGE */
+.tech-badge{display:inline-block;background:var(--accent-glow);color:var(--accent);
+  border:1px solid rgba(200,169,110,.25);padding:.15rem .5rem;border-radius:4px;
+  font-size:.7rem;font-family:'JetBrains Mono',monospace;margin:.1rem}
+
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%)}
+  .main{margin-left:0}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <h2>AMS Admin</h2>
+    <p>Portfolio Dashboard</p>
+  </div>
+  <div class="sidebar-admin">
+    <div class="admin-avatar"><i class="fas fa-user-shield"></i></div>
+    <div class="admin-info">
+      <div class="name" id="adminName">Admin</div>
+      <div class="role">Administrator</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-item active" onclick="showPage('dashboard',this)">
+      <i class="fas fa-tachometer-alt"></i> Dashboard
+    </div>
+    <div class="nav-item" onclick="showPage('contacts',this)">
+      <i class="fas fa-envelope"></i> Pesan Masuk
+      <span class="nav-badge" id="unreadBadge" style="display:none">0</span>
+    </div>
+    <div class="nav-item" onclick="showPage('projects',this)">
+      <i class="fas fa-folder"></i> Kelola Proyek
+    </div>
+    <div class="nav-item" onclick="window.open('../index.html','_blank')">
+      <i class="fas fa-external-link-alt"></i> Lihat Portfolio
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="logout-btn" onclick="logout()">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="topbarTitle">Dashboard</div>
+    <div class="topbar-actions">
+      <span style="font-size:.82rem;color:var(--muted)" id="topbarDate"></span>
+    </div>
+  </div>
+  <div class="main-content">
+
+    <!-- DASHBOARD PAGE -->
+    <div class="page-section active" id="page-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-envelope"></i></div>
+          <div class="stat-info"><h3 id="s_total">—</h3><p>Total Pesan</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-bell"></i></div>
+          <div class="stat-info"><h3 id="s_unread" style="color:var(--red)">—</h3><p>Belum Dibaca</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-folder-open"></i></div>
+          <div class="stat-info"><h3 id="s_projects">—</h3><p>Total Proyek</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-info"><h3 id="s_read" style="color:var(--green)">—</h3><p>Pesan Terbaca</p></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <h3><i class="fas fa-clock"></i> Pesan Terbaru</h3>
+          <button class="btn-primary" onclick="showPage('contacts',document.querySelector('.nav-item:nth-child(2)'))">
+            <i class="fas fa-eye"></i> Lihat Semua
+          </button>
+        </div>
+        <div class="panel-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Nama</th><th>Email</th><th>Waktu</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="recentContacts"><tr><td colspan="5" class="empty">Memuat...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACTS PAGE -->
+    <div class="page-section" id="page-contacts">
+      <div class="panel">
+        <div class="panel-header">
+          <h3><i class="fas fa-envelope-open-text"></i> Manajemen Pesan Kontak</h3>
+          <div class="filter-bar">
+            <input type="text" id="c_search" placeholder="Cari nama, email, pesan..." oninput="searchContacts()">
+            <select id="c_filter" onchange="searchContacts()">
+              <option value="all">Semua</option>
+              <option value="unread">Belum Dibaca</option>
+              <option value="read">Sudah Dibaca</option>
+            </select>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th><th>Nama</th><th>Email</th><th>WhatsApp</th>
+                  <th>Pesan</th><th>Waktu</th><th>Status</th><th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="contactsTable"><tr><td colspan="8" class="empty">Memuat...</td></tr></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="contactsPagination"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS PAGE -->
+    <div class="page-section" id="page-projects">
+      <div class="panel">
+        <div class="panel-header">
+          <h3><i class="fas fa-folder-plus"></i> Kelola Galeri Proyek</h3>
+          <button class="btn-primary" onclick="openProjectModal()">
+            <i class="fas fa-plus"></i> Tambah Proyek
+          </button>
+        </div>
+        <div class="panel-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Judul</th><th>Teknologi</th><th>Demo</th><th>GitHub</th><th>Tanggal</th><th>Aksi</th></tr>
+              </thead>
+              <tbody id="projectsTable"><tr><td colspan="7" class="empty">Memuat...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+</main>
+
+<!-- MODAL: View Contact -->
+<div class="modal-overlay" id="viewContactModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Detail Pesan</h3>
+      <button class="modal-close" onclick="closeModal('viewContactModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="viewContactBody"></div>
+  </div>
+</div>
+
+<!-- MODAL: Add/Edit Project -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="projectModalTitle">Tambah Proyek</h3>
+      <button class="modal-close" onclick="closeModal('projectModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <input type="hidden" id="p_id">
+    <div class="form-group">
+      <label>Judul Proyek *</label>
+      <input type="text" id="p_judul" placeholder="Nama proyek">
+    </div>
+    <div class="form-group">
+      <label>Deskripsi *</label>
+      <textarea id="p_desc" placeholder="Deskripsi singkat proyek"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Teknologi (pisahkan dengan koma)</label>
+      <input type="text" id="p_tech" placeholder="PHP, MySQL, Bootstrap">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Link Demo</label>
+        <input type="url" id="p_demo" placeholder="https://">
+      </div>
+      <div class="form-group">
+        <label>Link GitHub</label>
+        <input type="url" id="p_github" placeholder="https://github.com/...">
+      </div>
+    </div>
+    <div class="form-group" id="imgGroup">
+      <label>Gambar Proyek</label>
+      <input type="file" id="p_img" accept="image/*" style="padding:.55rem">
+    </div>
+    <button class="btn-primary" style="width:100%" onclick="saveProject()">
+      <i class="fas fa-save"></i> <span id="p_btnText">Simpan Proyek</span>
+    </button>
+    <div class="alert-sm" id="projectAlert"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   INIT
+   ============================================================ */
+let currentPage = 1;
+
+document.getElementById('topbarDate').textContent = new Date().toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+async function init(){
+  // Cek autentikasi
+  try{
+    const r = await fetch('../api/auth.php?action=status',{credentials:'include'});
+    const d = await r.json();
+    if(!d.logged_in){ location.href='login.html'; return; }
+    document.getElementById('adminName').textContent = d.admin_nama || 'Admin';
+  }catch(e){ location.href='login.html'; return; }
+  loadStats();
+  loadRecentContacts();
+}
+init();
+
+/* ============================================================
+   LOGOUT
+   ============================================================ */
+async function logout(){
+  await fetch('../api/auth.php?action=logout',{credentials:'include'});
+  location.href='login.html';
+}
+
+/* ============================================================
+   PAGE SWITCHING
+   ============================================================ */
+function showPage(name,el){
+  document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  if(el) el.classList.add('active');
+  const titles={dashboard:'Dashboard',contacts:'Pesan Masuk',projects:'Kelola Proyek'};
+  document.getElementById('topbarTitle').textContent = titles[name]||name;
+  if(name==='contacts') loadContacts(1);
+  if(name==='projects') loadProjectsTable();
+}
+
+/* ============================================================
+   STATS
+   ============================================================ */
+async function loadStats(){
+  try{
+    const [cr,pr] = await Promise.all([
+      fetch('../api/contacts_admin.php?page=1',{credentials:'include'}).then(r=>r.json()),
+      fetch('../api/projects.php',{credentials:'include'}).then(r=>r.json()),
+    ]);
+    document.getElementById('s_total').textContent    = cr.total||0;
+    document.getElementById('s_unread').textContent   = cr.unread||0;
+    document.getElementById('s_read').textContent     = (cr.total-cr.unread)||0;
+    document.getElementById('s_projects').textContent = pr.data?.length||0;
+    const badge = document.getElementById('unreadBadge');
+    if(cr.unread>0){ badge.textContent=cr.unread; badge.style.display=''; }
+    else badge.style.display='none';
+  }catch(e){}
+}
+
+/* ============================================================
+   RECENT CONTACTS (dashboard)
+   ============================================================ */
+async function loadRecentContacts(){
+  const tbody = document.getElementById('recentContacts');
+  try{
+    const r = await fetch('../api/contacts_admin.php?page=1',{credentials:'include'});
+    const d = await r.json();
+    if(!d.success||!d.data.length){
+      tbody.innerHTML='<tr><td colspan="5"><div class="empty"><i class="fas fa-inbox"></i>Belum ada pesan masuk</div></td></tr>';
+      return;
+    }
+    tbody.innerHTML = d.data.slice(0,5).map(c=>`
+      <tr>
+        <td><strong>${esc(c.nama)}</strong></td>
+        <td>${esc(c.email)}</td>
+        <td style="font-size:.78rem;color:var(--muted)">${fmt(c.created_at)}</td>
+        <td><span class="badge ${c.is_read?'read':'unread'}">${c.is_read?'Terbaca':'Belum Dibaca'}</span></td>
+        <td><button class="btn-sm btn-view" onclick="viewContact(${JSON.stringify(c).replace(/"/g,'&quot;')})"><i class="fas fa-eye"></i></button></td>
+      </tr>
+    `).join('');
+  }catch(e){ tbody.innerHTML='<tr><td colspan="5">Gagal memuat data.</td></tr>'; }
+}
+
+/* ============================================================
+   CONTACTS TABLE
+   ============================================================ */
+let searchTimer;
+function searchContacts(){ clearTimeout(searchTimer); searchTimer=setTimeout(()=>loadContacts(1),300); }
+
+async function loadContacts(page=1){
+  currentPage=page;
+  const tbody = document.getElementById('contactsTable');
+  const search = document.getElementById('c_search').value.trim();
+  const filter = document.getElementById('c_filter').value;
+  tbody.innerHTML='<tr><td colspan="8"><div class="empty" style="padding:1.5rem"><i class="fas fa-spinner fa-spin"></i></div></td></tr>';
+  try{
+    const url=`../api/contacts_admin.php?page=${page}&search=${encodeURIComponent(search)}&filter=${filter}`;
+    const r=await fetch(url,{credentials:'include'});
+    const d=await r.json();
+    if(!d.success||!d.data.length){
+      tbody.innerHTML='<tr><td colspan="8"><div class="empty"><i class="fas fa-inbox"></i>Tidak ada pesan ditemukan</div></td></tr>';
+      document.getElementById('contactsPagination').innerHTML='';
+      return;
+    }
+    tbody.innerHTML=d.data.map((c,i)=>`
+      <tr>
+        <td style="color:var(--muted);font-size:.8rem">${(page-1)*10+i+1}</td>
+        <td><strong>${esc(c.nama)}</strong></td>
+        <td style="font-size:.83rem">${esc(c.email)}</td>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:.8rem">${esc(c.whatsapp)}</td>
+        <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.83rem;color:var(--muted)">${esc(c.pesan)}</td>
+        <td style="font-size:.78rem;color:var(--muted);white-space:nowrap">${fmt(c.created_at)}</td>
+        <td><span class="badge ${c.is_read?'read':'unread'}">${c.is_read?'Terbaca':'Belum'}</span></td>
+        <td>
+          <div class="action-btns">
+            <button class="btn-sm btn-view" onclick="viewContact(${JSON.stringify(c).replace(/"/g,'&quot;')})" title="Lihat Detail"><i class="fas fa-eye"></i></button>
+            ${!c.is_read?`<button class="btn-sm btn-mark" onclick="markRead(${c.id})" title="Tandai Terbaca"><i class="fas fa-check"></i></button>`:''}
+            <button class="btn-sm btn-delete" onclick="deleteContact(${c.id})" title="Hapus"><i class="fas fa-trash"></i></button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+    // Pagination
+    const pg=document.getElementById('contactsPagination');
+    if(d.pages>1){
+      let btns='';
+      for(let i=1;i<=d.pages;i++) btns+=`<button class="page-btn ${i===page?'active':''}" onclick="loadContacts(${i})">${i}</button>`;
+      pg.innerHTML=btns;
+    } else pg.innerHTML='';
+    loadStats();
+  }catch(e){ tbody.innerHTML='<tr><td colspan="8">Gagal memuat data.</td></tr>'; }
+}
+
+function viewContact(c){
+  document.getElementById('viewContactBody').innerHTML=`
+    <div class="info-grid" style="margin-bottom:1.2rem">
+      <span class="lbl">Nama</span><span><strong>${esc(c.nama)}</strong></span>
+      <span class="lbl">Email</span><span><a href="mailto:${esc(c.email)}" style="color:var(--accent)">${esc(c.email)}</a></span>
+      <span class="lbl">WhatsApp</span><span><a href="https://wa.me/${c.whatsapp}" target="_blank" style="color:var(--accent)">${esc(c.whatsapp)}</a></span>
+      <span class="lbl">Waktu</span><span style="font-size:.82rem;color:var(--muted)">${fmt(c.created_at)}</span>
+      <span class="lbl">Status</span><span><span class="badge ${c.is_read?'read':'unread'}">${c.is_read?'Sudah Dibaca':'Belum Dibaca'}</span></span>
+    </div>
+    <div style="margin-bottom:.5rem;font-size:.83rem;color:var(--muted)">Isi Pesan:</div>
+    <div class="msg-box">${esc(c.pesan)}</div>
+    <div style="display:flex;gap:.75rem;margin-top:1.2rem;flex-wrap:wrap">
+      ${!c.is_read?`<button class="btn-sm btn-mark" onclick="markRead(${c.id});closeModal('viewContactModal')"><i class="fas fa-check"></i> Tandai Terbaca</button>`:''}
+      <button class="btn-sm btn-delete" onclick="deleteContact(${c.id});closeModal('viewContactModal')"><i class="fas fa-trash"></i> Hapus</button>
+      <a href="https://wa.me/${c.whatsapp}" target="_blank" class="btn-sm btn-view"><i class="fab fa-whatsapp"></i> Balas via WA</a>
+    </div>
+  `;
+  openModal('viewContactModal');
+}
+
+async function markRead(id){
+  const fd=new URLSearchParams({id,is_read:1});
+  await fetch('../api/contacts_admin.php',{method:'PUT',body:fd,credentials:'include'});
+  loadContacts(currentPage); loadStats();
+}
+async function deleteContact(id){
+  if(!confirm('Hapus pesan ini?')) return;
+  const fd=new URLSearchParams({id});
+  await fetch('../api/contacts_admin.php',{method:'DELETE',body:fd,credentials:'include'});
+  loadContacts(currentPage); loadStats();
+}
+
+/* ============================================================
+   PROJECTS TABLE
+   ============================================================ */
+async function loadProjectsTable(){
+  const tbody=document.getElementById('projectsTable');
+  try{
+    const r=await fetch('../api/projects.php',{credentials:'include'});
+    const d=await r.json();
+    if(!d.success||!d.data.length){
+      tbody.innerHTML='<tr><td colspan="7"><div class="empty"><i class="fas fa-folder-open"></i>Belum ada proyek</div></td></tr>';
+      return;
+    }
+    tbody.innerHTML=d.data.map((p,i)=>`
+      <tr>
+        <td style="color:var(--muted);font-size:.8rem">${i+1}</td>
+        <td><strong>${esc(p.judul)}</strong></td>
+        <td>${p.teknologi?p.teknologi.split(',').slice(0,3).map(t=>`<span class="tech-badge">${esc(t.trim())}</span>`).join(''):'<span style="color:var(--muted);font-size:.8rem">—</span>'}</td>
+        <td>${p.link_demo?`<a href="${esc(p.link_demo)}" target="_blank" style="color:var(--accent);font-size:.8rem"><i class="fas fa-external-link-alt"></i> Demo</a>`:'<span style="color:var(--muted);font-size:.8rem">—</span>'}</td>
+        <td>${p.link_github?`<a href="${esc(p.link_github)}" target="_blank" style="color:var(--accent);font-size:.8rem"><i class="fab fa-github"></i> GitHub</a>`:'<span style="color:var(--muted);font-size:.8rem">—</span>'}</td>
+        <td style="font-size:.78rem;color:var(--muted)">${fmt(p.created_at)}</td>
+        <td>
+          <div class="action-btns">
+            <button class="btn-sm btn-edit" onclick="editProject(${JSON.stringify(p).replace(/"/g,'&quot;')})"><i class="fas fa-edit"></i></button>
+            <button class="btn-sm btn-delete" onclick="deleteProject(${p.id})"><i class="fas fa-trash"></i></button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }catch(e){ tbody.innerHTML='<tr><td colspan="7">Gagal memuat data.</td></tr>'; }
+}
+
+function openProjectModal(reset=true){
+  if(reset){
+    document.getElementById('projectModalTitle').textContent='Tambah Proyek';
+    document.getElementById('p_btnText').textContent='Simpan Proyek';
+    document.getElementById('p_id').value='';
+    ['p_judul','p_desc','p_tech','p_demo','p_github'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('p_img').value='';
+    document.getElementById('imgGroup').style.display='';
+  }
+  openModal('projectModal');
+}
+
+function editProject(p){
+  document.getElementById('projectModalTitle').textContent='Edit Proyek';
+  document.getElementById('p_btnText').textContent='Update Proyek';
+  document.getElementById('p_id').value=p.id;
+  document.getElementById('p_judul').value=p.judul||'';
+  document.getElementById('p_desc').value=p.deskripsi||'';
+  document.getElementById('p_tech').value=p.teknologi||'';
+  document.getElementById('p_demo').value=p.link_demo||'';
+  document.getElementById('p_github').value=p.link_github||'';
+  document.getElementById('imgGroup').style.display='none';
+  openModal('projectModal');
+}
+
+async function saveProject(){
+  const al=document.getElementById('projectAlert'); al.style.display='none';
+  const id     = document.getElementById('p_id').value;
+  const judul  = document.getElementById('p_judul').value.trim();
+  const desc   = document.getElementById('p_desc').value.trim();
+  if(!judul||!desc){ showA(al,'error','Judul dan deskripsi wajib diisi.'); return; }
+
+  if(id){
+    // UPDATE
+    const fd=new URLSearchParams({id,judul,deskripsi:desc,
+      teknologi:document.getElementById('p_tech').value,
+      link_demo:document.getElementById('p_demo').value,
+      link_github:document.getElementById('p_github').value});
+    const r=await fetch('../api/projects.php',{method:'PUT',body:fd,credentials:'include'});
+    const d=await r.json();
+    if(d.success){showA(al,'success',d.message);setTimeout(()=>{closeModal('projectModal');loadProjectsTable();loadStats();},800)}
+    else showA(al,'error',d.message);
+  } else {
+    // INSERT
+    const fd=new FormData();
+    fd.append('judul',judul); fd.append('deskripsi',desc);
+    fd.append('teknologi',document.getElementById('p_tech').value);
+    fd.append('link_demo',document.getElementById('p_demo').value);
+    fd.append('link_github',document.getElementById('p_github').value);
+    const img=document.getElementById('p_img').files[0];
+    if(img) fd.append('gambar',img);
+    const r=await fetch('../api/projects.php',{method:'POST',body:fd,credentials:'include'});
+    const d=await r.json();
+    if(d.success){showA(al,'success',d.message);setTimeout(()=>{closeModal('projectModal');loadProjectsTable();loadStats();},800)}
+    else showA(al,'error',d.message);
+  }
+}
+
+async function deleteProject(id){
+  if(!confirm('Hapus proyek ini?')) return;
+  const fd=new URLSearchParams({id});
+  await fetch('../api/projects.php',{method:'DELETE',body:fd,credentials:'include'});
+  loadProjectsTable(); loadStats();
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function openModal(id){ document.getElementById(id).classList.add('active') }
+function closeModal(id){ document.getElementById(id).classList.remove('active') }
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('active')}));
+
+function esc(s){ const d=document.createElement('div');d.textContent=s??'';return d.innerHTML }
+function fmt(s){
+  if(!s) return '—';
+  return new Date(s).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+function showA(el,type,msg){ el.className='alert-sm '+type; el.textContent=msg; el.style.display='block'; }
+</script>
+</body>
+</html>

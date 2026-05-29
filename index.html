@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angga Marfika Saptohadi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+   ============================================================ */
+:root {
+  --bg:          #0a0a0f;
+  --bg2:         #111118;
+  --bg3:         #16161f;
+  --card:        #1a1a25;
+  --border:      rgba(255,255,255,.07);
+  --accent:      #c8a96e;
+  --accent2:     #e8c98e;
+  --accent-glow: rgba(200,169,110,.18);
+  --red:         #c0392b;
+  --text:        #e8e8f0;
+  --muted:       #888898;
+  --white:       #ffffff;
+  --radius:      14px;
+  --shadow:      0 8px 40px rgba(0,0,0,.5);
+  --trans:       .3s cubic-bezier(.4,0,.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+ul{list-style:none}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+nav {
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:70px;
+  background:rgba(10,10,15,.85);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  transition:var(--trans);
+}
+.nav-logo {
+  font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;
+  color:var(--accent);letter-spacing:.5px;
+}
+.nav-links {display:flex;gap:2rem;align-items:center}
+.nav-links a {
+  font-size:.9rem;font-weight:500;color:var(--muted);
+  transition:color var(--trans);position:relative;
+}
+.nav-links a::after {
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;
+  background:var(--accent);transform:scaleX(0);transition:var(--trans);
+}
+.nav-links a:hover,.nav-links a.active{color:var(--accent)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-cta {
+  background:var(--accent);color:var(--bg)!important;padding:.45rem 1.2rem;
+  border-radius:50px;font-weight:600!important;
+}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--accent2);color:var(--bg)!important}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero {
+  min-height:100vh;display:flex;align-items:center;
+  padding:80px 5% 0;
+  position:relative;overflow:hidden;
+}
+.hero-bg {
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 60% at 80% 30%, rgba(200,169,110,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 10% 80%, rgba(192,57,43,.06) 0%, transparent 60%),
+    linear-gradient(135deg,var(--bg) 0%,var(--bg2) 100%);
+}
+.hero-grid {
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-content {
+  position:relative;z-index:1;max-width:700px;
+}
+.hero-badge {
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--accent-glow);border:1px solid rgba(200,169,110,.3);
+  padding:.4rem 1rem;border-radius:50px;
+  font-size:.8rem;font-family:'JetBrains Mono',monospace;color:var(--accent);
+  margin-bottom:1.5rem;
+  animation:fadeUp .6s ease both;
+}
+.hero-badge i{font-size:.7rem}
+h1.hero-name {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,6vw,5rem);font-weight:900;
+  line-height:1.05;margin-bottom:.5rem;
+  animation:fadeUp .6s .1s ease both;
+}
+h1.hero-name span{color:var(--accent)}
+.hero-title {
+  font-size:1.1rem;color:var(--muted);font-weight:400;margin-bottom:1.2rem;
+  animation:fadeUp .6s .2s ease both;
+}
+.hero-desc {
+  color:rgba(232,232,240,.7);max-width:560px;margin-bottom:2rem;
+  animation:fadeUp .6s .3s ease both;
+}
+.hero-btns {
+  display:flex;gap:1rem;flex-wrap:wrap;
+  animation:fadeUp .6s .4s ease both;
+}
+.btn-primary {
+  background:var(--accent);color:var(--bg);
+  padding:.75rem 2rem;border-radius:50px;
+  font-weight:600;font-size:.95rem;
+  transition:all var(--trans);display:inline-flex;align-items:center;gap:.5rem;
+  cursor:pointer;border:none;
+}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 8px 25px var(--accent-glow)}
+.btn-outline {
+  background:transparent;color:var(--text);
+  padding:.75rem 2rem;border-radius:50px;
+  font-weight:500;font-size:.95rem;
+  border:1px solid var(--border);
+  transition:all var(--trans);display:inline-flex;align-items:center;gap:.5rem;
+  cursor:pointer;
+}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+.hero-stats {
+  display:flex;gap:2.5rem;margin-top:3rem;
+  animation:fadeUp .6s .5s ease both;
+}
+.stat-item h3{font-size:2rem;font-weight:700;color:var(--accent);font-family:'Playfair Display',serif}
+.stat-item p{font-size:.8rem;color:var(--muted)}
+
+/* ============================================================
+   SECTIONS GENERIC
+   ============================================================ */
+section{padding:90px 5%}
+.section-label {
+  font-family:'JetBrains Mono',monospace;font-size:.75rem;
+  color:var(--accent);letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:.8rem;display:flex;align-items:center;gap:.8rem;
+}
+.section-label::before{content:'';width:30px;height:1px;background:var(--accent)}
+h2.section-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,4vw,3rem);font-weight:700;
+  margin-bottom:1rem;
+}
+.section-sub{color:var(--muted);max-width:560px;margin-bottom:3.5rem}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about-card {
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:2rem;
+  transition:transform var(--trans),border-color var(--trans);
+}
+.about-card:hover{transform:translateY(-4px);border-color:rgba(200,169,110,.3)}
+.info-row{display:flex;align-items:center;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--border)}
+.info-row:last-child{border-bottom:none}
+.info-icon{width:36px;height:36px;background:var(--accent-glow);border-radius:8px;
+           display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0}
+.info-row .label{font-size:.75rem;color:var(--muted)}
+.info-row .val{font-weight:500;font-size:.9rem}
+
+/* ============================================================
+   EXPERIENCE
+   ============================================================ */
+#experience{background:var(--bg)}
+.timeline{position:relative;padding-left:2.5rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),transparent)}
+.tl-item{position:relative;margin-bottom:3rem}
+.tl-dot{position:absolute;left:-2.9rem;top:.2rem;width:16px;height:16px;
+        background:var(--accent);border-radius:50%;border:3px solid var(--bg)}
+.tl-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;
+         transition:transform var(--trans),border-color var(--trans)}
+.tl-card:hover{transform:translateX(6px);border-color:rgba(200,169,110,.3)}
+.tl-period{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent);margin-bottom:.4rem}
+.tl-role{font-size:1.15rem;font-weight:600;margin-bottom:.2rem}
+.tl-company{color:var(--muted);font-size:.9rem;margin-bottom:1rem}
+.tl-list li{color:rgba(232,232,240,.75);font-size:.88rem;margin-bottom:.5rem;padding-left:1.2rem;position:relative}
+.tl-list li::before{content:'›';position:absolute;left:0;color:var(--accent);font-weight:700}
+
+/* ============================================================
+   SKILLS
+   ============================================================ */
+#skills{background:var(--bg2)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;
+            transition:transform var(--trans),border-color var(--trans)}
+.skill-card:hover{transform:translateY(-4px);border-color:rgba(200,169,110,.3)}
+.skill-card-icon{width:44px;height:44px;background:var(--accent-glow);border-radius:10px;
+                 display:flex;align-items:center;justify-content:center;color:var(--accent);
+                 font-size:1.1rem;margin-bottom:1rem}
+.skill-card h4{font-size:.95rem;font-weight:600;margin-bottom:1rem;color:var(--accent)}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{background:rgba(255,255,255,.05);border:1px solid var(--border);
+     padding:.3rem .75rem;border-radius:50px;font-size:.75rem;color:var(--muted);
+     transition:all var(--trans)}
+.tag:hover{background:var(--accent-glow);border-color:rgba(200,169,110,.4);color:var(--accent)}
+
+/* ============================================================
+   PROJECTS GALLERY
+   ============================================================ */
+#projects{background:var(--bg)}
+.projects-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.project-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;transition:transform var(--trans),border-color var(--trans);
+  display:flex;flex-direction:column;
+}
+.project-card:hover{transform:translateY(-6px);border-color:rgba(200,169,110,.3)}
+.project-thumb{
+  height:180px;background:linear-gradient(135deg,var(--bg3) 0%,var(--bg2) 100%);
+  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+.project-thumb img{width:100%;height:100%;object-fit:cover}
+.project-thumb-placeholder{font-size:3rem;color:rgba(200,169,110,.3)}
+.project-body{padding:1.5rem;flex:1;display:flex;flex-direction:column}
+.project-title{font-size:1rem;font-weight:600;margin-bottom:.5rem}
+.project-desc{color:var(--muted);font-size:.85rem;margin-bottom:1rem;flex:1}
+.project-techs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.tech-badge{background:var(--accent-glow);color:var(--accent);border:1px solid rgba(200,169,110,.25);
+            padding:.2rem .6rem;border-radius:4px;font-size:.7rem;font-family:'JetBrains Mono',monospace}
+.project-links{display:flex;gap:.75rem;margin-top:auto}
+.proj-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;
+           color:var(--muted);transition:color var(--trans)}
+.proj-link:hover{color:var(--accent)}
+.empty-projects{text-align:center;padding:3rem;color:var(--muted);grid-column:1/-1}
+
+/* ============================================================
+   ACHIEVEMENTS & CERTS
+   ============================================================ */
+#achievements{background:var(--bg2)}
+.ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.ach-list li {
+  display:flex;align-items:flex-start;gap:1rem;padding:1.2rem;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  margin-bottom:1rem;transition:border-color var(--trans);
+}
+.ach-list li:hover{border-color:rgba(200,169,110,.3)}
+.ach-icon{width:38px;height:38px;background:var(--accent-glow);border-radius:8px;
+          display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0;font-size:.85rem}
+.ach-text h5{font-size:.9rem;font-weight:600;margin-bottom:.2rem}
+.ach-text p{font-size:.8rem;color:var(--muted)}
+.cert-list{display:flex;flex-direction:column;gap:.6rem}
+.cert-item{display:flex;align-items:center;gap:.75rem;padding:.9rem 1.2rem;
+           background:var(--card);border:1px solid var(--border);border-radius:10px;
+           font-size:.85rem;transition:border-color var(--trans)}
+.cert-item:hover{border-color:rgba(200,169,110,.3)}
+.cert-item i{color:var(--accent);font-size:.9rem;flex-shrink:0}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+#contact{background:var(--bg)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start}
+.contact-info h3{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:1rem}
+.contact-info p{color:var(--muted);margin-bottom:2rem}
+.contact-detail{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
+.contact-detail-icon{width:44px;height:44px;background:var(--accent-glow);border-radius:10px;
+                     display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0}
+.contact-detail-text .label{font-size:.75rem;color:var(--muted)}
+.contact-detail-text .val{font-weight:500}
+.contact-form{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2.5rem}
+.form-group{margin-bottom:1.4rem}
+.form-group label{display:block;font-size:.85rem;font-weight:500;margin-bottom:.5rem;color:var(--muted)}
+.form-group input,.form-group textarea {
+  width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:10px;
+  padding:.85rem 1.1rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;
+  transition:border-color var(--trans),box-shadow var(--trans);outline:none;
+}
+.form-group input:focus,.form-group textarea:focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)
+}
+.form-group textarea{resize:vertical;min-height:110px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-msg{font-size:.85rem;padding:.75rem 1rem;border-radius:8px;margin-top:1rem;display:none}
+.form-msg.success{background:rgba(46,213,115,.1);border:1px solid rgba(46,213,115,.3);color:#2ed573}
+.form-msg.error{background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.3);color:#e74c3c}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 5%;text-align:center}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--accent);margin-bottom:.5rem}
+footer p{color:var(--muted);font-size:.85rem}
+.footer-links{display:flex;justify-content:center;gap:1.5rem;margin:1rem 0}
+.footer-links a{color:var(--muted);font-size:.85rem;transition:color var(--trans)}
+.footer-links a:hover{color:var(--accent)}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ============================================================
+   MODAL (Add Project)
+   ============================================================ */
+.modal-overlay{
+  position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.7);
+  backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity var(--trans);
+}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+       padding:2.5rem;width:90%;max-width:560px;max-height:90vh;overflow-y:auto;
+       transform:scale(.95);transition:transform var(--trans)}
+.modal-overlay.active .modal{transform:scale(1)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.8rem}
+.modal-header h3{font-family:'Playfair Display',serif;font-size:1.3rem}
+.modal-close{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;
+             transition:color var(--trans)}
+.modal-close:hover{color:var(--accent)}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:900px){
+  .about-grid,.contact-grid,.ach-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  .form-row{grid-template-columns:1fr}
+  .hero-stats{gap:1.5rem}
+  .nav-links{gap:1.2rem}
+}
+@media(max-width:600px){
+  .nav-links .hide-sm{display:none}
+  .skills-grid{grid-template-columns:1fr}
+  section{padding:60px 5%}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">A.M.S</div>
+  <div class="nav-links">
+    <a href="#about" class="hide-sm">Tentang</a>
+    <a href="#experience" class="hide-sm">Pengalaman</a>
+    <a href="#skills" class="hide-sm">Keahlian</a>
+    <a href="#projects">Proyek</a>
+    <a href="#contact" class="nav-cta">Kontak</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-circle"></i> Open to Opportunities</div>
+    <h1 class="hero-name">Angga Marfika<br><span>Saptohadi</span></h1>
+    <p class="hero-title">A.Md.Kom &nbsp;·&nbsp; Junior Web Developer &amp; Service Assurance Executive</p>
+    <p class="hero-desc">Lulusan D3 Sistem Informasi dengan pengalaman di bidang jaringan fiber optik, telekomunikasi, dan web development. Bersemangat membangun solusi teknologi yang berdampak.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary"><i class="fas fa-folder-open"></i> Lihat Proyek</a>
+      <a href="#contact" class="btn-outline"><i class="fas fa-paper-plane"></i> Hubungi Saya</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><h3>6+</h3><p>Tahun Pengalaman</p></div>
+      <div class="stat-item"><h3>3.53</h3><p>IPK Universitas</p></div>
+      <div class="stat-item"><h3>10+</h3><p>Sertifikasi</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="section-label">Tentang Saya</div>
+    <h2 class="section-title">Profil & Informasi</h2>
+  </div>
+  <div class="about-grid">
+    <div class="reveal">
+      <p style="color:rgba(232,232,240,.8);margin-bottom:1.5rem;line-height:1.9">
+        Saya merupakan lulusan Diploma 3 (D3) Sistem Informasi yang memiliki pengalaman kerja di bidang jaringan fiber optik dan telekomunikasi — khususnya dalam instalasi, konfigurasi, pemeliharaan, serta troubleshooting perangkat jaringan fiber optik dan internet seperti router, switch, dan access point.
+      </p>
+      <p style="color:rgba(232,232,240,.8);line-height:1.9">
+        Terbiasa melakukan monitoring jaringan untuk memastikan kestabilan koneksi dan kualitas layanan. Saya memiliki kemampuan analisis yang baik, bersikap teliti, serta mampu bekerja secara mandiri maupun dalam tim, dengan komitmen untuk terus mengembangkan keahlian di bidang teknologi informasi secara profesional.
+      </p>
+    </div>
+    <div class="reveal">
+      <div class="about-card">
+        <div class="info-row">
+          <div class="info-icon"><i class="fas fa-user"></i></div>
+          <div><div class="label">Nama Lengkap</div><div class="val">Angga Marfika Saptohadi, A.Md.Kom</div></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><i class="fas fa-envelope"></i></div>
+          <div><div class="label">Email</div><div class="val">ghaa.saptohadi17@gmail.com</div></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><i class="fab fa-whatsapp"></i></div>
+          <div><div class="label">WhatsApp</div><div class="val">081219510985</div></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div><div class="label">Lokasi</div><div class="val">Jl. Lingkungan III No. 16, Kalideres</div></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div><div class="label">Pendidikan</div><div class="val">D3 Sistem Informasi — UBSI Jakarta (IPK 3.53)</div></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><i class="fas fa-briefcase"></i></div>
+          <div><div class="label">Posisi Saat Ini</div><div class="val">Service Assurance Executive — PT Asianet</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal">
+    <div class="section-label">Pengalaman Kerja</div>
+    <h2 class="section-title">Perjalanan Karir</h2>
+    <p class="section-sub">Pengalaman profesional di bidang telekomunikasi dan service assurance.</p>
+  </div>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-period">2024 — 2025</div>
+        <div class="tl-role">Service Assurance Executive</div>
+        <div class="tl-company">PT Asianet Media Teknologi</div>
+        <ul class="tl-list">
+          <li>Menganalisa insiden dan risiko dengan cepat dan efektif serta memastikan semua prosedur pekerjaan dan keselamatan diikuti oleh tim teknisi.</li>
+          <li>Koordinasi pekerjaan dengan tim teknisi di lapangan yang berkaitan dengan kendala proses aktifasi dan konfirmasi melalui call atau wa grup.</li>
+          <li>Menganalisa dan melakukan percepatan penyelesaian Trouble Ticket yang masuk menggunakan aplikasi CRM.</li>
+          <li>Melakukan supporting visit kepada tim teknisi yang terkendala di lapangan khususnya pelanggan VIP dan membuat laporan harian terkait progress pekerjaan kepada team leader.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-period">2018 — 2024</div>
+        <div class="tl-role">Controller & Activation IKR</div>
+        <div class="tl-company">PT MNC Kabel Mediakom</div>
+        <ul class="tl-list">
+          <li>Menganalisa insiden dan risiko dengan cepat dan efektif serta memastikan semua prosedur pekerjaan dan keselamatan diikuti oleh tim teknisi.</li>
+          <li>Mengawasi dan mengkoordinasikan tim teknisi dan memonitoring pekerjaan tim teknisi di lapangan.</li>
+          <li>Closed tiket pelaporan pelanggan yang sudah selesai oleh tim teknisi lapangan dan membuat laporan harian terkait progress pekerjaan kepada team leader.</li>
+          <li>Koordinasi pekerjaan dengan tim teknisi di lapangan berkaitan dengan aktifasi dan konfirmasi serta menganalisa percepatan penyelesaian Trouble Ticket menggunakan Customer Management Service.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <div class="section-label">Keahlian</div>
+    <h2 class="section-title">Tools & Kemampuan</h2>
+    <p class="section-sub">Rangkaian tools, hard skills, dan soft skills yang saya kuasai.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-icon"><i class="fas fa-tools"></i></div>
+      <h4>Tools & Software</h4>
+      <div class="skill-tags">
+        <span class="tag">Microsoft Office</span><span class="tag">Visual Code Studio</span>
+        <span class="tag">XAMPP</span><span class="tag">Laravel</span>
+        <span class="tag">PHPMyAdmin</span><span class="tag">CRM</span>
+        <span class="tag">Google Sheets</span><span class="tag">MySQL</span>
+        <span class="tag">AnyDesk</span><span class="tag">NMS</span>
+        <span class="tag">CodeIgniter 4</span><span class="tag">Canva</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon"><i class="fas fa-code"></i></div>
+      <h4>Hard Skills</h4>
+      <div class="skill-tags">
+        <span class="tag">Analisis Log Data</span>
+        <span class="tag">Dokumentasi Troubleshooting</span>
+        <span class="tag">Sistem Ticketing</span>
+        <span class="tag">Tools Diagnostik</span>
+        <span class="tag">Monitoring Jaringan</span>
+        <span class="tag">Analisis Kebutuhan Pengembangan Perangkat</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon"><i class="fas fa-users"></i></div>
+      <h4>Soft Skills</h4>
+      <div class="skill-tags">
+        <span class="tag">Komunikasi Efektif</span>
+        <span class="tag">Customer Service Orientation</span>
+        <span class="tag">Ketelitian</span>
+        <span class="tag">Adaptabilitas</span>
+        <span class="tag">Kerja Sama Tim</span>
+        <span class="tag">Mendengarkan Aktif</span>
+        <span class="tag">Manajemen Waktu</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS GALLERY -->
+<section id="projects">
+  <div class="projects-header reveal">
+    <div>
+      <div class="section-label">Portofolio</div>
+      <h2 class="section-title" style="margin-bottom:0">Galeri Proyek</h2>
+    </div>
+    <button class="btn-primary" onclick="openAddProject()">
+      <i class="fas fa-plus"></i> Tambah Proyek
+    </button>
+  </div>
+  <div class="projects-grid" id="projectsGrid">
+    <div class="empty-projects">
+      <i class="fas fa-folder-open" style="font-size:2.5rem;color:var(--accent);opacity:.4;margin-bottom:1rem;display:block"></i>
+      Memuat proyek...
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="reveal">
+    <div class="section-label">Prestasi & Sertifikasi</div>
+    <h2 class="section-title">Pencapaian</h2>
+  </div>
+  <div class="ach-grid">
+    <div class="reveal">
+      <h4 style="margin-bottom:1rem;color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:.85rem;text-transform:uppercase;letter-spacing:2px">🏆 Prestasi</h4>
+      <ul class="ach-list">
+        <li>
+          <div class="ach-icon"><i class="fas fa-trophy"></i></div>
+          <div class="ach-text">
+            <h5>Peserta Smart System — Smart Application</h5>
+            <p>Olimpiade Vokasi Indonesia, 2023</p>
+          </div>
+        </li>
+        <li>
+          <div class="ach-icon"><i class="fas fa-medal"></i></div>
+          <div class="ach-text">
+            <h5>Juara 1 Kompetisi Software Development</h5>
+            <p>Pagelaran Inovasi & Kreativitas Mahasiswa (PIKMI), 2024</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <h4 style="margin-bottom:1rem;color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:.85rem;text-transform:uppercase;letter-spacing:2px">📜 Sertifikasi</h4>
+      <div class="cert-list">
+        <div class="cert-item"><i class="fas fa-certificate"></i> Sertifikat Kompetensi Bidang Pengembang Perangkat Lunak</div>
+        <div class="cert-item"><i class="fas fa-certificate"></i> Sertifikat Profisiensi Pengetahuan Database System</div>
+        <div class="cert-item"><i class="fas fa-certificate"></i> Toefl Prediction Tests</div>
+        <div class="cert-item"><i class="fas fa-certificate"></i> Sertifikat Pelatihan Fundamental of Associate Network Administrator</div>
+        <div class="cert-item"><i class="fas fa-certificate"></i> Sertifikat Pelatihan Fundamental of Optic Installation & Activation Technician</div>
+        <div class="cert-item"><i class="fas fa-certificate"></i> Sertifikat Pelatihan Fundamental of Assistant Web Developer</div>
+        <div class="cert-item"><i class="fas fa-certificate"></i> Sertifikat Pelatihan Intermediate Associate Network Administrator</div>
+        <div class="cert-item"><i class="fas fa-certificate"></i> Sertifikat Pelatihan Intermediate Assistant Web Development</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="section-label">Hubungi Saya</div>
+      <h3>Mari Berkolaborasi</h3>
+      <p>Saya terbuka untuk peluang pekerjaan, kolaborasi proyek, atau sekadar diskusi seputar teknologi. Jangan ragu untuk menghubungi saya!</p>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><i class="fas fa-envelope"></i></div>
+        <div class="contact-detail-text">
+          <div class="label">Email</div>
+          <div class="val">ghaa.saptohadi17@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="contact-detail-text">
+          <div class="label">WhatsApp</div>
+          <div class="val">081219510985</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="contact-detail-text">
+          <div class="label">Lokasi</div>
+          <div class="val">Kalideres, Jakarta Barat</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="contact-form">
+        <h4 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:1.5rem">Kirim Pesan</h4>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nama Lengkap <span style="color:var(--red)">*</span></label>
+            <input type="text" id="c_nama" placeholder="Nama Anda">
+          </div>
+          <div class="form-group">
+            <label>Alamat Email <span style="color:var(--red)">*</span></label>
+            <input type="email" id="c_email" placeholder="email@contoh.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Nomor WhatsApp <span style="color:var(--red)">*</span></label>
+          <input type="text" id="c_wa" placeholder="08xxxxxxxxxx">
+        </div>
+        <div class="form-group">
+          <label>Pesan <span style="color:var(--red)">*</span></label>
+          <textarea id="c_pesan" placeholder="Tulis pesan Anda di sini..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%" onclick="submitContact()">
+          <i class="fas fa-paper-plane"></i> Kirim Pesan
+        </button>
+        <div class="form-msg" id="contact-msg"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Angga Marfika Saptohadi</div>
+  <p>Junior Web Developer & Service Assurance Executive</p>
+  <div class="footer-links">
+    <a href="#about">Tentang</a>
+    <a href="#experience">Pengalaman</a>
+    <a href="#projects">Proyek</a>
+    <a href="#contact">Kontak</a>
+    <a href="admin/login.html">Admin</a>
+  </div>
+  <p style="margin-top:1rem">© 2025 Angga Marfika Saptohadi. All rights reserved.</p>
+</footer>
+
+<!-- MODAL ADD PROJECT -->
+<div class="modal-overlay" id="addProjectModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Tambah Proyek Baru</h3>
+      <button class="modal-close" onclick="closeAddProject()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="form-group">
+      <label>Judul Proyek <span style="color:var(--red)">*</span></label>
+      <input type="text" id="p_judul" placeholder="Nama proyek Anda">
+    </div>
+    <div class="form-group">
+      <label>Deskripsi <span style="color:var(--red)">*</span></label>
+      <textarea id="p_desc" placeholder="Jelaskan proyek ini..." style="min-height:80px"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Teknologi (pisahkan dengan koma)</label>
+      <input type="text" id="p_tech" placeholder="PHP, MySQL, Bootstrap, ...">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Link Demo</label>
+        <input type="url" id="p_demo" placeholder="https://">
+      </div>
+      <div class="form-group">
+        <label>Link GitHub</label>
+        <input type="url" id="p_github" placeholder="https://github.com/...">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Gambar Proyek</label>
+      <input type="file" id="p_img" accept="image/*" style="padding:.6rem">
+    </div>
+    <button class="btn-primary" style="width:100%" onclick="submitProject()">
+      <i class="fas fa-plus"></i> Tambahkan Proyek
+    </button>
+    <div class="form-msg" id="project-msg"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+const reveals = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible') });
+},{threshold:.15});
+reveals.forEach(el=>ro.observe(el));
+
+/* ============================================================
+   NAVBAR SCROLL
+   ============================================================ */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').style.boxShadow = window.scrollY>20?'var(--shadow)':'none';
+});
+
+/* ============================================================
+   LOAD PROJECTS
+   ============================================================ */
+async function loadProjects(){
+  const grid = document.getElementById('projectsGrid');
+  try {
+    const res  = await fetch('api/projects.php');
+    const data = await res.json();
+    if(!data.success||!data.data.length){
+      grid.innerHTML=`<div class="empty-projects">
+        <i class="fas fa-folder-open" style="font-size:2.5rem;color:var(--accent);opacity:.4;margin-bottom:1rem;display:block"></i>
+        Belum ada proyek. Klik <strong>"Tambah Proyek"</strong> untuk memulai!
+      </div>`;
+      return;
+    }
+    grid.innerHTML = data.data.map(p=>`
+      <div class="project-card">
+        <div class="project-thumb">
+          ${p.gambar
+            ? `<img src="assets/img/projects/${p.gambar}" alt="${p.judul}">`
+            : `<i class="fas fa-code project-thumb-placeholder"></i>`}
+        </div>
+        <div class="project-body">
+          <div class="project-title">${p.judul}</div>
+          <div class="project-desc">${p.deskripsi}</div>
+          ${p.teknologi ? `<div class="project-techs">${p.teknologi.split(',').map(t=>`<span class="tech-badge">${t.trim()}</span>`).join('')}</div>` : ''}
+          <div class="project-links">
+            ${p.link_demo ? `<a href="${p.link_demo}" target="_blank" class="proj-link"><i class="fas fa-external-link-alt"></i> Demo</a>` : ''}
+            ${p.link_github ? `<a href="${p.link_github}" target="_blank" class="proj-link"><i class="fab fa-github"></i> GitHub</a>` : ''}
+          </div>
+        </div>
+      </div>
+    `).join('');
+  } catch(e) {
+    grid.innerHTML=`<div class="empty-projects" style="color:var(--red)">
+      <i class="fas fa-exclamation-triangle" style="display:block;font-size:2rem;margin-bottom:.5rem"></i>
+      Gagal memuat proyek. Pastikan server PHP aktif.</div>`;
+  }
+}
+loadProjects();
+
+/* ============================================================
+   ADD PROJECT MODAL
+   ============================================================ */
+function openAddProject(){ document.getElementById('addProjectModal').classList.add('active') }
+function closeAddProject(){ document.getElementById('addProjectModal').classList.remove('active') }
+document.getElementById('addProjectModal').addEventListener('click',e=>{
+  if(e.target===e.currentTarget) closeAddProject();
+});
+
+async function submitProject(){
+  const msg = document.getElementById('project-msg');
+  msg.style.display='none';
+  const judul = document.getElementById('p_judul').value.trim();
+  const desc  = document.getElementById('p_desc').value.trim();
+  if(!judul||!desc){ showMsg(msg,'error','Judul dan deskripsi wajib diisi.'); return }
+  const fd = new FormData();
+  fd.append('judul',judul);
+  fd.append('deskripsi',desc);
+  fd.append('teknologi',document.getElementById('p_tech').value.trim());
+  fd.append('link_demo',document.getElementById('p_demo').value.trim());
+  fd.append('link_github',document.getElementById('p_github').value.trim());
+  const img = document.getElementById('p_img').files[0];
+  if(img) fd.append('gambar',img);
+  try {
+    const res  = await fetch('api/projects.php',{method:'POST',body:fd});
+    const data = await res.json();
+    if(data.success){
+      showMsg(msg,'success',data.message);
+      ['p_judul','p_desc','p_tech','p_demo','p_github'].forEach(id=>document.getElementById(id).value='');
+      document.getElementById('p_img').value='';
+      setTimeout(()=>{ closeAddProject(); loadProjects(); },1200);
+    } else { showMsg(msg,'error',data.message); }
+  } catch(e){ showMsg(msg,'error','Gagal terhubung ke server.'); }
+}
+
+/* ============================================================
+   CONTACT FORM
+   ============================================================ */
+async function submitContact(){
+  const msg = document.getElementById('contact-msg');
+  msg.style.display='none';
+  const nama     = document.getElementById('c_nama').value.trim();
+  const email    = document.getElementById('c_email').value.trim();
+  const whatsapp = document.getElementById('c_wa').value.trim();
+  const pesan    = document.getElementById('c_pesan').value.trim();
+  if(!nama||!email||!whatsapp||!pesan){ showMsg(msg,'error','Semua field wajib diisi.'); return }
+  try {
+    const res  = await fetch('api/contact.php',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({nama,email,whatsapp,pesan})
+    });
+    const data = await res.json();
+    if(data.success){
+      showMsg(msg,'success',data.message);
+      ['c_nama','c_email','c_wa','c_pesan'].forEach(id=>document.getElementById(id).value='');
+    } else { showMsg(msg,'error',data.message); }
+  } catch(e){ showMsg(msg,'error','Gagal terhubung ke server.'); }
+}
+
+function showMsg(el,type,text){
+  el.className='form-msg '+type;
+  el.textContent=text;
+  el.style.display='block';
+}
+</script>
+</body>
+</html>
